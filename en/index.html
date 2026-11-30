@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Website Rental — Digipus-ai</title>
+<link rel="icon" href="/logo-digipus-ai.png">
+<meta name="description" content="Rent a ready-made website on your own digipus-ai.my.id subdomain. Subdomain + hosting included, from $2/month. Perfect for small businesses and shops.">
+<style>
+  :root{
+    --navy:#14263d;
+    --navy-2:#1d3557;
+    --blue:#8fb4d9;
+    --blue-soft:#dbe9f7;
+    --ink:#1c2b3a;
+    --muted:#5a6b7d;
+    --bg:#f4f8fc;
+    --card:#ffffff;
+    --line:#d7e3ef;
+    --cta:#2f6fb2;
+    --cta-hover:#245a92;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+  a{color:var(--cta);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  /* header */
+  header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1020px;margin:0 auto}
+  .brand{font-weight:800;font-size:20px;letter-spacing:.5px;color:#fff;display:inline-flex;align-items:center;gap:9px}
+  .brand span{color:var(--blue)}
+  .brand-logo{height:34px;width:auto;border-radius:7px;display:block}
+  .nav-links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .nav-links a{color:#dbe9f7;font-size:14px}
+  .nav-links a:hover{color:#fff}
+  .lang{display:flex;gap:0;border:1px solid var(--blue);border-radius:20px;overflow:hidden}
+  .lang a{padding:3px 10px;font-size:13px;font-weight:700;color:#dbe9f7}
+  .lang a:hover{background:rgba(143,180,217,.2);text-decoration:none}
+  .lang a.active{background:var(--blue);color:var(--navy)}
+  /* hero */
+  .hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#fff;padding:56px 0 64px}
+  .hero h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin-bottom:14px}
+  .hero h1 span{color:var(--blue)}
+  .hero .sub{font-size:clamp(16px,3vw,19px);color:#dbe9f7;max-width:640px;margin-bottom:8px}
+  .hero .id{font-size:14px;color:var(--blue);margin-bottom:24px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;background:var(--cta);color:#fff;padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px;border:1px solid var(--cta)}
+  .btn:hover{background:var(--cta-hover);text-decoration:none}
+  .btn.ghost{background:transparent;color:#fff;border-color:var(--blue)}
+  .btn.ghost:hover{background:rgba(143,180,217,.15)}
+  /* sections */
+  section{padding:48px 0}
+  h2{font-size:clamp(22px,4vw,28px);color:var(--navy);margin-bottom:10px}
+  .lead{color:var(--muted);max-width:720px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step .num{display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--blue-soft);color:var(--navy);font-weight:800;align-items:center;justify-content:center;margin-bottom:10px}
+  .step h3{font-size:17px;color:var(--navy);margin-bottom:6px}
+  .step p{font-size:14px;color:var(--muted)}
+  /* pricing */
+  .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .plan{display:flex;flex-direction:column}
+  .plan.pop{border:2px solid var(--cta);position:relative}
+  .plan .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--cta);color:#fff;font-size:12px;font-weight:700;padding:3px 12px;border-radius:20px;white-space:nowrap}
+  .plan h3{font-size:19px;color:var(--navy)}
+  .plan .price{font-size:32px;font-weight:800;color:var(--navy);margin:8px 0 2px}
+  .plan .price small{font-size:15px;font-weight:600;color:var(--muted)}
+  .plan .usd{font-size:14px;color:var(--muted);margin-bottom:12px}
+  .plan p{font-size:14px;color:var(--muted);flex:1}
+  .plan .btn{margin-top:16px;text-align:center}
+  /* example */
+  .contoh{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .contoh .addr{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--blue-soft);color:var(--navy);padding:10px 14px;border-radius:10px;font-size:15px;word-break:break-all}
+  .badge{display:inline-block;background:#fff3cd;color:#7a5b00;border:1px solid #ffe08a;font-size:13px;font-weight:700;padding:4px 10px;border-radius:20px}
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .gal-card{display:flex;flex-direction:column}
+  .gal-card h3{font-size:19px;color:var(--navy)}
+  .gal-card p{font-size:14px;color:var(--muted);flex:1}
+  .gal-card .contoh{margin:12px 0}
+  .gal-card .btn{margin-top:16px;text-align:center}
+  /* testimonial form */
+  .testi-form label{display:block;font-weight:700;font-size:14px;color:var(--navy);margin:14px 0 6px}
+  .testi-form input,.testi-form textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+  .testi-form input:focus,.testi-form textarea:focus{outline:2px solid var(--blue);border-color:var(--cta)}
+  .testi-form textarea{resize:vertical;min-height:110px}
+  .testi-form button{font:inherit;cursor:pointer}
+  .testi-form .err{color:#b3261e;background:#fdecea;border:1px solid #f5c6c2;border-radius:10px;padding:10px 14px;font-size:14px;margin:14px 0 0}
+  .testi-form .btn{margin-top:16px}
+  .testi-form .alt{font-size:14px;color:var(--muted);margin-top:14px}
+  .testi-form .note{font-size:13px;color:var(--muted);margin-top:6px}
+  /* order */
+  .order-list{list-style:none}
+  .order-list li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .order-list li:last-child{border-bottom:none}
+  /* visitors */
+  .visitors{display:inline-flex;align-items:center;gap:8px;background:var(--blue-soft);border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:13px;font-weight:700;color:var(--navy)}
+  .visitors .dot{width:8px;height:8px;border-radius:50%;background:#2e9e5b;display:inline-block}
+  /* footer */
+  footer{background:var(--navy);color:#dbe9f7;padding:28px 0;font-size:14px}
+  footer a{color:#fff}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  @media (max-width:720px){
+    .steps,.plans,.gallery{grid-template-columns:1fr}
+    .nav{flex-wrap:wrap}
+    .nav-links{display:flex;gap:12px}
+    section{padding:36px 0}
+    .hero{padding:40px 0 48px}
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7502020049180312" crossorigin="anonymous"></script>
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="brand" href="/en/"><img class="brand-logo" src="/logo-digipus-ai.png" alt="Digipus-ai">DIGI<span>PUS-AI</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#plans">Plans</a>
+      <a href="#example">Built Websites</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#order">How to Rent</a>
+      <a href="https://toko.digipus-ai.my.id/" target="_blank" rel="noopener">Digipus-ai Store</a>
+      <a href="https://ocr.digipus-ai.my.id/" target="_blank" rel="noopener">OCR Digipus</a>
+      <a href="https://kasir.digipus-ai.my.id/" target="_blank" rel="noopener">Kasir Digipus</a>
+      <span class="lang"><a href="/">ID</a><a href="/en/" class="active">EN</a></span>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Website Rental <span>— Digipus-ai</span></h1>
+      <p class="sub">A ready-made website on your own digipus-ai.my.id subdomain — no building it yourself. Subdomain + hosting included, pay monthly.</p>
+      <div class="cta-row">
+        <a class="btn" href="#plans">See Plans</a>
+        <a class="btn ghost" href="#order">How to Rent</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>What is Website Rental?</h2>
+      <p class="lead">Website Rental is a service to rent a ready-made website on a digipus-ai.my.id subdomain — for example <strong>yourshop.digipus-ai.my.id</strong>. Perfect for small businesses and shops that want a website without building one themselves.</p>
+      <div class="steps">
+        <div class="card step">
+          <span class="num">1</span>
+          <h3>Ready-made website</h3>
+          <p>Your website is already built and ready to use on your subdomain — no need to build from scratch.</p>
+        </div>
+        <div class="card step">
+          <span class="num">2</span>
+          <h3>Subdomain + hosting included</h3>
+          <p>The rental price already includes subdomain and hosting. No extra charges for either.</p>
+        </div>
+        <div class="card step">
+          <span class="num">3</span>
+          <h3>Monthly payment</h3>
+          <p>Rent is paid monthly. Stop paying, and the website goes offline.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="plans" style="background:#fff">
+    <div class="wrap">
+      <h2>Website Rental Plans</h2>
+      <p class="lead">Three plans, billed monthly. Website + subdomain + hosting, monthly rental; stop paying, and the website goes offline.</p>
+      <div class="plans">
+        <div class="card plan">
+          <h3>Basic</h3>
+          <div class="price">$2<small>/mo</small></div>
+          <div class="usd">Rp35,000/mo</div>
+          <p>Website + subdomain + hosting, monthly rental.</p>
+          <a class="btn" href="#order">Order Basic</a>
+        </div>
+        <div class="card plan pop">
+          <span class="tag">Most popular</span>
+          <h3>Professional</h3>
+          <div class="price">$3<small>/mo</small></div>
+          <div class="usd">Rp59,000/mo</div>
+          <p>Website + subdomain + hosting, monthly rental.</p>
+          <a class="btn" href="#order">Order Professional</a>
+        </div>
+        <div class="card plan">
+          <h3>Business</h3>
+          <div class="price">$5<small>/mo</small></div>
+          <div class="usd">Rp99,000/mo</div>
+          <p>Website + subdomain + hosting, monthly rental.</p>
+          <a class="btn" href="#order">Order Business</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="example">
+    <div class="wrap">
+      <h2>Websites We've Built</h2>
+      <p class="lead">Five websites already built through the Website Rental service — all live and ready to open:</p>
+      <div class="gallery">
+        <div class="card gal-card">
+          <h3>Depok Mart</h3>
+          <div class="contoh">
+            <a class="addr" href="https://depokmart.digipus-ai.my.id/" target="_blank" rel="noopener">depokmart.digipus-ai.my.id</a>
+            <span class="badge">Live now ✓</span>
+          </div>
+          <p>A grocery store in Depok — 37-product catalog, cart, and WhatsApp checkout. Our first rental customer (Professional Rp45,000/mo).</p>
+          <a class="btn" href="https://depokmart.digipus-ai.my.id/" target="_blank" rel="noopener">Visit Website</a>
+        </div>
+        <div class="card gal-card">
+          <h3>Digipus-ai Store</h3>
+          <div class="contoh">
+            <a class="addr" href="https://toko.digipus-ai.my.id/" target="_blank" rel="noopener">toko.digipus-ai.my.id</a>
+            <span class="badge">Live now ✓</span>
+          </div>
+          <p>Our main store — a digital store with 222 one-time-payment products: apps, eBooks, games, and services.</p>
+          <a class="btn" href="https://toko.digipus-ai.my.id/" target="_blank" rel="noopener">Visit Store</a>
+        </div>
+        <div class="card gal-card">
+          <h3>Rumah Nganjuk</h3>
+          <div class="contoh">
+            <a class="addr" href="https://rumah-nganjuk.digipus-ai.my.id/" target="_blank" rel="noopener">rumah-nganjuk.digipus-ai.my.id</a>
+            <span class="badge">Live now ✓</span>
+          </div>
+          <p>Sales website for the subsidised Nugriya Sakinah housing in Nganjuk — Rp166,000,000, DP Rp2,000,000.</p>
+          <a class="btn" href="https://rumah-nganjuk.digipus-ai.my.id/" target="_blank" rel="noopener">Visit Website</a>
+        </div>
+        <div class="card gal-card">
+          <h3>OCR Digipus</h3>
+          <div class="contoh">
+            <a class="addr" href="https://ocr.digipus-ai.my.id/" target="_blank" rel="noopener">ocr.digipus-ai.my.id</a>
+            <span class="badge">Live now ✓</span>
+          </div>
+          <p>Online document conversion &amp; OCR tools — 29 tools, free to use.</p>
+          <a class="btn" href="https://ocr.digipus-ai.my.id/" target="_blank" rel="noopener">Visit Website</a>
+        </div>
+        <div class="card gal-card">
+          <h3>Kasir Digipus</h3>
+          <div class="contoh">
+            <a class="addr" href="https://kasir.digipus-ai.my.id/" target="_blank" rel="noopener">kasir.digipus-ai.my.id</a>
+            <span class="badge">Live now ✓</span>
+          </div>
+          <p>Multi-branch cashier app for small businesses — free for the first month.</p>
+          <a class="btn" href="https://kasir.digipus-ai.my.id/" target="_blank" rel="noopener">Visit Website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials" style="background:#fff">
+    <div class="wrap">
+      <h2>Customer Testimonials</h2>
+      <p class="lead">What do our website rental customers say?</p>
+      <div class="card">
+        <p>We're just getting started — testimonials from our first website rental customers will appear here.</p>
+        <h3 style="font-size:17px;color:var(--navy);margin-top:20px">Send Your Testimonial</h3>
+        <form class="testi-form" id="testi-form" novalidate>
+          <label for="testi-nama">Name *</label>
+          <input id="testi-nama" type="text" placeholder="Your name" autocomplete="name">
+          <label for="testi-usaha">Business</label>
+          <input id="testi-usaha" type="text" placeholder="Example: Depok Mart" autocomplete="organization">
+          <label for="testi-pesan">Testimonial *</label>
+          <textarea id="testi-pesan" rows="4" placeholder="Tell us about your experience renting a website from Digipus-ai..."></textarea>
+          <p class="err" id="testi-error" role="alert" hidden>Name and Testimonial are required.</p>
+          <button class="btn" type="submit">Send Testimonial via WhatsApp</button>
+          <p class="alt">or send by email: <a href="mailto:digipus-ai_store@proton.me?subject=Website%20Rental%20Testimonial%20Digipus-ai">digipus-ai_store@proton.me</a></p>
+          <p class="note">Testimonials are reviewed before being shown on this page.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" style="background:#fff">
+    <div class="wrap">
+      <h2>How to Rent / Order</h2>
+      <p class="lead">Order Website Rental through the Digipus-ai store or by email. Tell us the plan you chose (Basic, Professional, or Business) and the subdomain name you want.</p>
+      <div class="card">
+        <ul class="order-list">
+          <li><strong>1. Choose a plan</strong> — Basic $2/mo, Professional $3/mo, or Business $5/mo.</li>
+          <li><strong>2. Order via the Digipus-ai store</strong> — <a href="https://toko.digipus-ai.my.id/">toko.digipus-ai.my.id</a> (order form in the store).</li>
+          <li><strong>3. Or by email</strong> — <a href="mailto:digipus-ai_store@proton.me">digipus-ai_store@proton.me</a>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong style="color:#fff">DIGIPUS-AI</strong> — Website Rental at digipus-ai.my.id</div>
+    <div>
+      <span class="visitors"><span class="dot"></span>Visitors: <span id="visitor-count">…</span></span>
+    </div>
+    <div>
+      Our Websites:
+      <a href="https://ocr.digipus-ai.my.id/">OCR Digipus</a> &nbsp;·&nbsp;
+      <a href="https://kasir.digipus-ai.my.id/">Kasir Digipus</a> &nbsp;·&nbsp;
+      <a href="https://toko.digipus-ai.my.id/">Toko Digipus</a> &nbsp;·&nbsp;
+      <a href="https://digipus-ai.my.id/">Sewa Web</a> &nbsp;·&nbsp;
+      <a href="mailto:digipus-ai_store@proton.me">digipus-ai_store@proton.me</a>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var el=document.getElementById('visitor-count');
+  fetch('/counter/hit',{cache:'no-store'})
+    .then(function(r){return r.json();})
+    .then(function(d){el.textContent=(d.visits||0).toLocaleString('en-US');})
+    .catch(function(){el.textContent='—';});
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('testi-form');
+  if(!f) return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nama=document.getElementById('testi-nama').value.trim();
+    var usaha=document.getElementById('testi-usaha').value.trim();
+    var pesan=document.getElementById('testi-pesan').value.trim();
+    var err=document.getElementById('testi-error');
+    if(!nama || !pesan){
+      err.hidden=false;
+      var firstEmpty=!nama ? document.getElementById('testi-nama') : document.getElementById('testi-pesan');
+      firstEmpty.focus();
+      return;
+    }
+    err.hidden=true;
+    var text='Website Rental Testimonial Digipus-ai\nName: '+nama+'\nBusiness: '+(usaha||'-')+'\nTestimonial: '+pesan;
+    window.open('https://wa.me/6281247986994?text='+encodeURIComponent(text),'_blank');
+  });
+})();
+</script>
+</body>
+</html>

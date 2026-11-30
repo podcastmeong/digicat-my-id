@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard Pemilik Server — Sewa Web Digipus-ai</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f7fb;color:#14263d}
+header{background:#14263d;color:#fff;padding:16px 20px}header a{color:#8fb4d9;text-decoration:none}
+main{max-width:860px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:4px 0 2px}h2{font-size:17px;margin:0 0 10px}
+p.sub{color:#5a6b80;margin:0 0 18px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.card{background:#fff;border:1px solid #dbe5f0;border-radius:12px;padding:16px}
+.kpi-label{font-size:13px;color:#5a6b80}.kpi{font-size:30px;font-weight:800;margin-top:4px}
+.card h2{margin-top:0}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:8px 4px;border-bottom:1px solid #e6edf5;text-align:left}
+td:last-child,th:last-child{text-align:right}
+ul{margin:0;padding-left:18px;font-size:14px;line-height:1.7}
+.note{font-size:13px;color:#5a6b80;margin-top:14px}
+.status-ok{color:#15803d;font-weight:700}.status-bad{color:#b91c1c;font-weight:700}
+@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}.kpi{font-size:24px}}
+</style></head><body>
+<header><a href="index.html">← Kembali ke Sewa Web Digipus-ai</a></header>
+<main>
+<h1>Dashboard Pemilik Server</h1>
+<p class="sub">Sewa Web Digipus-ai · digipus-ai.my.id · Data per 28 Nov 2026</p>
+<div class="grid">
+<div class="card"><div class="kpi-label">Penyewa berbayar</div><div class="kpi">1</div></div>
+<div class="card"><div class="kpi-label">Paket sewa</div><div class="kpi">3</div></div>
+<div class="card"><div class="kpi-label">Status situs</div><div class="kpi" id="status" style="font-size:20px">Memeriksa…</div></div>
+</div>
+<div class="card" style="margin-bottom:14px"><h2>Paket sewa (per bulan)</h2>
+<table>
+<tr><th>Paket</th><th>Harga</th></tr>
+<tr><td>Basic</td><td>Rp25.000</td></tr>
+<tr><td>Professional</td><td>Rp45.000</td></tr>
+<tr><td>Bisnis</td><td>Rp75.000</td></tr>
+</table>
+</div>
+<div class="card" style="margin-bottom:14px"><h2>Penyewa</h2>
+<table>
+<tr><th>Nama</th><th>Paket</th><th>Status</th></tr>
+<tr><td><a href="https://depokmart.digipus-ai.my.id/">Depok Mart</a></td><td>Professional Rp45.000/bln</td><td>Menunggu UAT Rizki</td></tr>
+</table>
+<p class="note">Toko Digipus-ai tampil di galeri sebagai contoh — bukan penyewa berbayar.</p>
+</div>
+<div class="card" style="margin-bottom:14px"><h2>Pengunjung</h2>
+<p style="font-size:14px;margin:0 0 6px">Total kunjungan Sewa Web: <strong id="visits-total">Memeriksa…</strong></p>
+<p class="note" id="visits-note" style="margin-top:0"></p>
+</div>
+<div class="card"><h2>Server &amp; hosting</h2>
+<ul>
+<li>Situs: <strong>digipus-ai.my.id</strong></li>
+<li>Server: VPS 109.123.235.168 (Ubuntu 24.04, 1 vCPU, RAM 1,9 GB)</li>
+<li>Biaya VPS: Rp16.437 — jatuh tempo 25 Des 2026</li>
+<li>Domain: aktif sampai 26 Nov 2027</li>
+<li>Kontak pemesanan: WhatsApp 0812-4798-6994</li>
+</ul>
+<p class="note">Catatan: halaman ini statis dan tanpa login — siapa pun yang punya tautannya bisa membuka. Angka di atas per 28 Nov 2026.</p>
+</div>
+</main>
+<footer style="background:#14263d;color:#dbe9f7;padding:20px;font-size:14px"><div style="max-width:860px;margin:0 auto">Website Kami:
+<a href="https://ocr.digipus-ai.my.id/" style="color:#fff">OCR Digipus</a> &nbsp;·&nbsp;
+<a href="https://kasir.digipus-ai.my.id/" style="color:#fff">Kasir Digipus</a> &nbsp;·&nbsp;
+<a href="https://toko.digipus-ai.my.id/" style="color:#fff">Toko Digipus</a> &nbsp;·&nbsp;
+<a href="https://digipus-ai.my.id/" style="color:#fff">Sewa Web</a>
+</div></footer>
+<script>
+fetch("./", { method: "HEAD", cache: "no-store" }).then(function(r){
+  document.getElementById("status").innerHTML = r.ok ? '<span class="status-ok">Online</span>' : '<span class="status-bad">Bermasalah (' + r.status + ')</span>';
+}).catch(function(){
+  document.getElementById("status").innerHTML = '<span class="status-bad">Tidak bisa dicek</span>';
+});
+/* Pengunjung: endpoint statistik bersama (Worker + D1) belum live — fallback jujur. */
+(function(){
+  var total=document.getElementById("visits-total");
+  var note=document.getElementById("visits-note");
+  var FALLBACK="Belum ada data — pelacak menunggu persetujuan";
+  fetch("https://stats-digipus-api.masduki1189.workers.dev/api/visits/public?site=sewa",{cache:"no-store"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(d){
+      var n=(d&&(d.total!=null?d.total:(d.visits!=null?d.visits:(d.count!=null?d.count:null)))));
+      if(n==null) throw new Error("tanpa angka");
+      total.textContent=Number(n).toLocaleString("id-ID");
+      note.textContent="Sumber: stats-digipus-api (Worker + D1).";
+    })
+    .catch(function(){
+      total.textContent=FALLBACK;
+      note.textContent="Worker statistik bersama belum live (pembuatan D1 ditolak di kartu persetujuan Cloudflare). Angka pengunjung di footer halaman utama memakai penghitung VPS /counter/hit.";
+    });
+})();
+</script>
+</body></html>
